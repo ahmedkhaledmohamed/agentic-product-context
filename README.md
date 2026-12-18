@@ -34,6 +34,6 @@ The first lookup connects the guest access rule to its decision, scenarios and o
 | Design a record or build an index | [Record types and relationships](framework/model.md) |
 | Challenge a claim or handle conflicting sources | [Evidence and decisions](framework/review.md) |
 | Understand the design choices | [Public research and alternatives](docs/references.md) |
-| Guide a coding agent | [Agent instructions](AGENTS.md) |
+| Connect a coding agent | [Setup and discovery checks](docs/agent-integration.md) · [Agent instructions](AGENTS.md) |
 
 This draft contains a manual walkthrough using a fictional application named Harbour. The application, customer accounts and evidence are invented. The checks cover documentation structure. There is no executable product, scored agent result or verified integration in this draft. The method remains a proposal to test.
