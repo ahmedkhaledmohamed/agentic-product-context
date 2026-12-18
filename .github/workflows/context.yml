@@ -1,0 +1,51 @@
+name: Product context
+"on":
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate product context
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out proposed tree
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: candidate
+          persist-credentials: false
+      - name: Check out validation tools from the base or merged revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          path: trusted
+          persist-credentials: false
+      - name: Validate the proposed example with reviewed scripts
+        shell: bash
+        run: |
+          git -C candidate ls-files --stage > modes
+          if grep -E '^(120000|160000) ' modes > /dev/null; then
+            echo "Symbolic links and submodules are unsupported."
+            exit 1
+          fi
+          for file in README.md AGENTS.md GOVERNANCE.md CONTRIBUTING.md SECURITY.md \
+              .github/CODEOWNERS .github/workflows/context.yml \
+              scripts/validate.py scripts/context_index.py example/index.json; do
+            test -f "candidate/$file" && test -s "candidate/$file" || {
+              echo "Missing or empty file $file"
+              exit 1
+            }
+          done
+          mkdir check
+          mv trusted/scripts candidate/example candidate/framework check/
+          # Keep arbitrary example strings out of workflow commands and logs.
+          if ! python3 -B -E -s check/scripts/validate.py > validation.log 2>&1; then
+            echo "Validation failed. Run the base validator locally against the proposed example."
+            exit 1
+          fi
+          echo "Example records and navigation passed validation."
