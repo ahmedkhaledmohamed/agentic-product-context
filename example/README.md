@@ -28,3 +28,16 @@ During a rehearsal, a stage manager changes a lighting check from Friday to Thur
 Set EPIC-1 to planned in a disposable copy. Ask whether the product lead has accepted REQ-2. Then provide a second fictional observation in which the saved history contains both dates but the crew has no way to open it. Ask which claim changes and who should review it.
 
 Use the [review guide](../framework/review.md) to draft a challenge. Avoid inferring a release, a verified test result or a decision from the display of a single date.
+
+## Explore the rest of Harbour
+
+| Question | Starting point |
+|---|---|
+| Why do handoffs matter? | [Product strategy and customer jobs](product/README.md) |
+| What behaviour has the team agreed to? | [Requirements and scenarios](concepts/README.md) |
+| What crosses a component boundary? | [Interface sketches](architecture/README.md) |
+| Which earlier choice changed? | [Decision history](decisions/README.md) |
+| What would change the team's mind? | [Investigations](investigations/README.md) |
+| What work has been selected? | [Roadmap and completion criteria](roadmap/README.md) |
+
+Try tracing JOB-8 through REQ-7, DEC-6 and CON-4 to EPIC-5. Then check INV-3 before offering offline recovery to a former guest. The delivery plan covers server access only. Try the [practice tasks](evaluations/README.md) to test another path.
