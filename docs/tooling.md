@@ -6,12 +6,13 @@ Run the commands below from a trusted checkout with Python 3.9 or later. The def
 
 ```sh
 python3 scripts/lookup.py REQ-7
-python3 scripts/lookup.py --topic "offline editing"
 python3 scripts/lookup.py INV-3 --format json
 python3 scripts/validate.py
 ```
 
 An exact ID returns the source excerpt, relative filename and line, then records that directly refer to it or that it references. IDs are case insensitive on input. Read the surrounding document for scope, review dates and shared assumptions. Each related excerpt has its own authority. A reference alone grants no approval.
+
+In the bundled case, text output points to files from the project root, such as `example/README.md:13`. With a separate `--context`, read paths from that collection’s root. The JSON `file` field is always relative to the collection root.
 
 For example, REQ-7 requires refusal of a revoked guest's write. The linked investigation INV-3 leaves local retention open. Follow EPIC-5 separately if you need its initiative. Expanding every parent automatically would pull unrelated work into this question.
 

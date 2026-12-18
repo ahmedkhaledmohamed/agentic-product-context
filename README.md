@@ -14,15 +14,20 @@ Check the answer yourself. Can you trace each claim to a specific record? Would 
 
 ## Find the rule in the example
 
-With Python 3.9 or later, try these commands from the project root.
+From the project root, use Python 3.9 or later to trace the two parts of the deadline question.
 
 ```sh
-python3 scripts/lookup.py REQ-7
 python3 scripts/lookup.py --topic "offline editing"
+python3 scripts/lookup.py REQ-1
+python3 scripts/lookup.py REQ-2
 python3 scripts/validate.py
 ```
 
-The first lookup connects the guest access rule to its decision, scenarios and open question about local drafts. See [the tooling guide](docs/tooling.md) for JSON output, separate collections and optional schema checks.
+The topic search finds REQ-1. Look it up to see why the crew must be able to recover both dates, even after a retry. Then follow REQ-2 from the [same case](example/README.md) to examine display order. Each lookup follows direct links only.
+
+Compare the proposal to show the newest edit first (REQ-2) with the [decision rejecting automatic replacement](example/decisions/README.md) (DEC-10). Showing a date first and discarding the other date have different consequences for the crew. Which choice remains open?
+
+The last command checks the records and local links. For a second case about guest access and local drafts, try the [tooling guide](docs/tooling.md).
 
 ## Choose a starting point
 

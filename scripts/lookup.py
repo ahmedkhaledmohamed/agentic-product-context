@@ -52,12 +52,13 @@ def main():
     if args.format == "json":
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return
+    prefix = "example/" if args.context.resolve() == ROOT / "example" else ""
     for group, rows in result.items():
         if rows:
             print(group.upper())
         for item in rows:
             state = item.get("state", item["kind"])
-            print(f"{item['id']} [{state}] {item['file']}:{item['line']}")
+            print(f"{item['id']} [{state}] {prefix}{item['file']}:{item['line']}")
             print(item["text"], end="\n\n")
 
 
