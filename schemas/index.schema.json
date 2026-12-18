@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Product context navigation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "aliases",
+    "links"
+  ],
+  "properties": {
+    "aliases": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/id"
+      },
+      "additionalProperties": {
+        "type": "array",
+        "uniqueItems": true,
+        "items": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "minItems": 1
+      }
+    },
+    "links": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/id"
+      },
+      "additionalProperties": {
+        "type": "array",
+        "uniqueItems": true,
+        "items": {
+          "$ref": "#/$defs/id"
+        },
+        "minItems": 1
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^(JOB|REQ|SCN|CON|DEC|INV|OBS|HYP|EPIC|INIT|OUT|DONE|EVAL)-[1-9][0-9]*$"
+    }
+  }
+}
