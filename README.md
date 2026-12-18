@@ -17,6 +17,8 @@ Check the answer yourself. Can you trace each claim to a specific record? Would 
 | Your task | Read |
 |---|---|
 | Adopt this for a team | [Minimum context and ownership](framework/README.md) |
+| Start a record in your project | [Copyable templates](templates/README.md) |
+| Work with a product or engineering agent | [Six workflows](framework/workflows/README.md) · [Worked review](framework/workflows/review-example.md) |
 | Design a record or build an index | [Record types and relationships](framework/model.md) |
 | Challenge a claim or handle conflicting sources | [Evidence and decisions](framework/review.md) |
 | Understand the design choices | [Public research and alternatives](docs/references.md) |

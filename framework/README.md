@@ -31,6 +31,8 @@ These are logical homes. A single file can contain several records. Split it whe
 
 For a long task, record the revision used. Compare new revisions before applying them. If an accepted rule changed mid-task, show the affected work and get a human decision before continuing under the new rule.
 
+Use the [task workflows](workflows/README.md) to prepare a handoff or [copy a record](../templates/README.md) into your project.
+
 ## What to measure
 
 Compare the same tasks with and without linked records. Keep the model, tools and available time constant. Score correctness, unsupported claims, source accuracy and whether the agent asks for a decision only where needed. Include an easy case that should proceed without escalation. Keep scoring notes outside the agent's reading set and report failures alongside successes.
