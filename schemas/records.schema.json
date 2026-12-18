@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Product records returned in matches and related",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/record"
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^(JOB|REQ|SCN|CON|DEC|INV|OBS|HYP|EPIC|INIT|OUT|DONE|EVAL)-[1-9][0-9]*$"
+    },
+    "record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "file",
+        "line",
+        "text",
+        "references"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "job",
+            "requirement",
+            "scenario",
+            "contract",
+            "decision",
+            "investigation",
+            "evidence",
+            "hypothesis",
+            "epic",
+            "initiative",
+            "outcome",
+            "completion",
+            "evaluation"
+          ]
+        },
+        "file": {
+          "type": "string",
+          "pattern": "^(?!/)(?!.*\\.\\./).+\\.md$"
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "text": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "references": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "state": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "requirement"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "state"
+            ],
+            "properties": {
+              "state": {
+                "enum": [
+                  "proposed",
+                  "accepted",
+                  "rejected",
+                  "superseded"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "decision"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "state"
+            ],
+            "properties": {
+              "state": {
+                "enum": [
+                  "accepted",
+                  "rejected",
+                  "superseded",
+                  "proposed"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "investigation"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "state"
+            ],
+            "properties": {
+              "state": {
+                "enum": [
+                  "open",
+                  "decision needed",
+                  "inconclusive",
+                  "proposed",
+                  "resolved"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "epic"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "state"
+            ],
+            "properties": {
+              "state": {
+                "enum": [
+                  "candidate",
+                  "planned",
+                  "in progress",
+                  "completed",
+                  "unplanned"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

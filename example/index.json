@@ -1,0 +1,43 @@
+{
+  "aliases": {
+    "REQ-1": [
+      "offline editing",
+      "date recovery"
+    ],
+    "REQ-2": [
+      "date ordering"
+    ],
+    "REQ-7": [
+      "revoked guest access"
+    ],
+    "INV-3": [
+      "offline guest drafts",
+      "retention"
+    ],
+    "REQ-9": [
+      "duplicate imports"
+    ]
+  },
+  "links": {
+    "INV-1": [
+      "OBS-1",
+      "REQ-1"
+    ],
+    "REQ-2": [
+      "JOB-1",
+      "INV-2"
+    ],
+    "REQ-1": [
+      "CON-1"
+    ],
+    "EPIC-1": [
+      "INIT-1",
+      "DONE-1",
+      "REQ-1",
+      "REQ-2"
+    ],
+    "DEC-10": [
+      "REQ-2"
+    ]
+  }
+}

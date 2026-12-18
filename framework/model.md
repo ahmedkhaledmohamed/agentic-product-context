@@ -45,7 +45,7 @@ A link has a verb. For example, evidence can challenge a requirement's feasibili
 
 Record each judgement at the narrowest supported scope. A test can pass on one client and fail on another. Keep separate entries where versions or populations differ. If an implementation is absent, cite the search boundary. A failed search alone leaves it unknown.
 
-## Consistency rules for future tooling
+## Consistency rules
 
 - Require unique IDs and resolvable direct references. Flag missing targets without inferring what they meant.
 - Require a decision reference for acceptance or rejection. An accepted decision must cover the stated scope. A human checks the substance.
@@ -54,4 +54,4 @@ Record each judgement at the narrowest supported scope. A test can pass on one c
 - Preserve disagreement between intent and evidence until review. A difference is useful information.
 - Reject automation that changes a delivery state solely because an investigation closed.
 
-See [the case](../example/README.md) for an intentionally partial set of records. These checks describe design goals for a future validator.
+See [the case](../example/README.md) for an intentionally partial set of records. The [local validator](../docs/tooling.md) checks a subset of these rules. Reviewers assess the meaning and scope of references.

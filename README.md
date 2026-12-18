@@ -12,6 +12,18 @@ Open [Two edits to one deadline](example/README.md) and give a repository-aware 
 
 Check the answer yourself. Can you trace each claim to a specific record? Would the recommendation still hold if one device had the wrong time? Try changing only the delivery date. An answer about which edit wins should stay the same.
 
+## Find the rule in the example
+
+With Python 3.9 or later, try these commands from the project root.
+
+```sh
+python3 scripts/lookup.py REQ-7
+python3 scripts/lookup.py --topic "offline editing"
+python3 scripts/validate.py
+```
+
+The first lookup connects the guest access rule to its decision, scenarios and open question about local drafts. See [the tooling guide](docs/tooling.md) for JSON output, separate collections and optional schema checks.
+
 ## Choose a starting point
 
 | Your task | Read |
@@ -24,4 +36,4 @@ Check the answer yourself. Can you trace each claim to a specific record? Would 
 | Understand the design choices | [Public research and alternatives](docs/references.md) |
 | Guide a coding agent | [Agent instructions](AGENTS.md) |
 
-This foundation draft contains a manual walkthrough using a fictional application named Harbour. The application, customer accounts and evidence are invented. There is no executable product, automated validator, evaluation result or verified integration in this draft. The method remains a proposal to test.
+This draft contains a manual walkthrough using a fictional application named Harbour. The application, customer accounts and evidence are invented. The checks cover documentation structure. There is no executable product, scored agent result or verified integration in this draft. The method remains a proposal to test.
