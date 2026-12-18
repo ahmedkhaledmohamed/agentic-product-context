@@ -44,3 +44,7 @@ The last command checks the records and local links. For a second case about gue
 | Contribute or report a concern | [Contribution guide](CONTRIBUTING.md) · [Governance](GOVERNANCE.md) · [Security](SECURITY.md) |
 
 This draft contains a manual walkthrough using a fictional application named Harbour. The application, customer accounts and evidence are invented. The checks cover documentation structure. The pilot compares answers on synthetic material. Application behaviour and native client integrations remain unverified. The method remains a proposal to test.
+
+## Reuse
+
+The tools and schemas use the MIT license. The framework, templates and worked examples use CC BY 4.0. See [license scope and example credit](LICENSE.md).

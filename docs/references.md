@@ -39,4 +39,4 @@ Reviewed 18 December 2026. These sources describe their own methods or products.
 
 The [model](../framework/model.md) connects the authority for a product choice to independently supported claims about implementation, verification, availability, outcome and scheduling. The [walkthrough](../example/README.md) changes one fact at a time so reviewers can test whether unrelated conclusions stay stable. This combination is the project's design hypothesis.
 
-This draft links to public material and summarises it in original prose. It includes no third-party code, diagrams, templates or bundled dependencies. Before importing any such asset, record its exact revision, applicable terms, attribution and redistribution conditions. Project licensing remains undecided.
+This draft links to public material and summarises it in original prose. It includes no third-party code, diagrams, templates or bundled dependencies. Before importing any such asset, record its exact revision, applicable terms, attribution and redistribution conditions. See [license scope and attribution](../LICENSE.md) for the project’s own material.

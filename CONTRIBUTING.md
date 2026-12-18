@@ -11,3 +11,5 @@ Start with the smallest claim you want to change. Search existing issues and [de
 For unfamiliar changes, inspect the diff before running anything. To reproduce the PR check, use a disposable trusted base checkout, replace only its `example/` and `framework/` with the proposed regular files after excluding links and submodules, then run the base validator. Review script changes separately in isolation.
 
 See [governance](GOVERNANCE.md) for who resolves disagreements and how changes reach the default branch.
+
+Before submitting, check the [license for each affected path](LICENSE.md). Contribute only material you have the right to share under those terms. Flag third-party material and its permissions for review before including it.
